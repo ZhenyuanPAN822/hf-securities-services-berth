@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { Check, Play, RotateCw } from 'lucide-react';
@@ -31,6 +31,7 @@ const UI = {
     kind_data: 'Data', kind_clean: 'Preparation', kind_estimate: 'Estimation', kind_simulate: 'Simulation', kind_compute: 'Calculation', kind_validate: 'Validation', kind_rule: 'Rule',
     tier_baseline: 'Core method', tier_reference: 'Reference method', tier_enhanced: 'Extension',
     noData: 'No data for this selection', notes: 'Notes', alsoUsed: 'Stored history and documents this page uses', keptDays: '{n} days stored', docKind: 'Document',
+    findings: 'Findings', findingsHint: 'Select a finding to see the calculation behind it.', details: 'Details', f_rule: 'Rule calculation',
     c19: 'C00019 is one CCASS participant account. It holds shares for custody, sub-custody, wealth and retail clients together, so its figures are not a custodian\'s custody book or its assets under custody.',
   },
   zh: {
@@ -48,6 +49,7 @@ const UI = {
     improvement: '相对基准', basedOn: '方法出处', where: '其中', stale: '旧数据', symbol: '符号',
     kind_data: '读取数据', kind_clean: '数据整理', kind_estimate: '模型估计', kind_simulate: '情景模拟', kind_compute: '计算', kind_validate: '检验', kind_rule: '规则',
     tier_baseline: '基础方法', tier_reference: '参照方法', tier_enhanced: '扩展方法', notes: '说明', alsoUsed: '本页用到的存档数据和文件', keptDays: '已存 {n} 天', docKind: '文件',
+    findings: '研究结果', findingsHint: '点击任一条结论，查看背后的计算。', details: '详情', f_rule: '规则计算',
     c19: 'C00019 是 CCASS 的一个参与者账户，其中包括托管、次托管、财富管理和零售客户的持股，因此其数字并不等于任何一家托管行的托管账簿或托管资产规模。',
     noData: '当前选择没有数据',
   },
@@ -75,12 +77,69 @@ export function Page({ crumb, title, lede, meta, children, asOf, models, notes =
           </div>
         </div>
       </header>
-      <div className="page-body"><div className="wrap">{models !== false && MODEL_PAGES.includes(module) && <ModelStrip module={module} />}{children}
+      <div className="page-body"><div className="wrap">{MODEL_PAGES.includes(module) && <Findings module={module} />}{models !== false && MODEL_PAGES.includes(module) && <ModelStrip module={module} />}{children}
         {notes && meta && (meta.notes || []).length > 0 && (
           <section className="section page-notes"><div className="section-head"><h2>{t('notes')}</h2></div>
             {meta.notes.map((n, i) => <p key={i} className="muted" style={{ fontSize: 13.5, maxWidth: 860 }}>{n}</p>)}</section>)}
       </div></div>
     </>
+  );
+}
+
+/** Switch the page's tab if needed, then scroll to the element with this id and mark it briefly. */
+export function goTo(go) {
+  if (!go || !go.id) return;
+  window.dispatchEvent(new CustomEvent('berth:tab', { detail: go.tab || 'results' }));
+  let n = 0;
+  const attempt = () => {
+    const el = document.getElementById(go.id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1800);
+      return;
+    }
+    if (++n < 60) setTimeout(attempt, 100);   // the section may still be loading
+  };
+  setTimeout(attempt, 40);
+}
+
+/** What the page found: a few lines with their verdicts, each linked to the calculation below. */
+export function Findings({ module }) {
+  const t = useUI();
+  const q = useApi('findings', { page: module });
+  const tag = (g) => {
+    if (g.kind === 'test') return [g.outcome, t(g.outcome)];
+    if (g.kind === 'replication') return [g.outcome, t(`r_${g.outcome}`)];
+    if (g.kind === 'rule') return ['neutral', t('f_rule')];
+    return ['neutral', t('b_measurement')];
+  };
+  if (q.error || (q.data && !(q.data.items || []).length)) return null;
+  return (
+    <section className="fd" aria-labelledby="fd-title" aria-busy={!q.data}>
+      <div className="fd-head"><h2 id="fd-title">{t('findings')}</h2>{q.data && <span>{t('findingsHint')}</span>}</div>
+      {!q.data ? (
+        <div className="fd-list">{[0, 1].map((i) => <div key={i} className="fd-skel"><div className="skeleton" style={{ width: '80%' }} /><div className="skeleton" style={{ width: '95%' }} /></div>)}</div>
+      ) : (
+        <>
+          <ol className="fd-list">
+            {q.data.items.map((f, i) => {
+              const [cls, label] = tag(f.tag || {});
+              return (
+                <li key={i}>
+                  <button type="button" className="fd-item" onClick={() => goTo(f.go)} disabled={!f.go}>
+                    <span className="fd-top"><span className={`badge ${cls}`}>{label}</span>{f.go && <span className="fd-go" aria-hidden="true">{t('details')} →</span>}</span>
+                    <span className="fd-t">{f.title}</span>
+                    {f.text && <span className="fd-x">{f.text}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {q.data.note && <p className="fd-note">{q.data.note}</p>}
+        </>
+      )}
+    </section>
   );
 }
 
@@ -220,6 +279,13 @@ export function Tabs({ value, onChange, tabs }) {
 export function ModuleTabs({ render, extra = [], initial = 'results' }) {
   const t = useUI();
   const [tab, setTab] = useState(initial);
+  const has = useRef(render);
+  has.current = render;
+  useEffect(() => {
+    const on = (e) => { if (e.detail && has.current[e.detail]) setTab(e.detail); };
+    window.addEventListener('berth:tab', on);
+    return () => window.removeEventListener('berth:tab', on);
+  }, []);
   const tabs = [{ id: 'results', label: t('results') }, ...extra, { id: 'models', label: t('models') }, { id: 'methods', label: t('methods') }, { id: 'sources', label: t('sources') }]
     .filter((x) => render[x.id]);
   const cur = render[tab] ? tab : tabs[0].id;
@@ -394,7 +460,7 @@ export function Experiment({ exp, children }) {
   const badge = status === 'error' ? ['not_improved', t('errorBadge')] : status === 'not_run' ? ['neutral', t('not_run')] : status === 'not_a_test' ? ['neutral', t(`b_${exp.evidence}`)] : exp.evidence === 'replication' ? [status, t(`r_${status}`)] : [status, t(status)];
   const val = (side) => (side && isNum(side.value) ? `${fmt.num(side.value, side.digits ?? 3)}${exp.metric && exp.metric.unit ? ` ${exp.metric.unit}` : ''}` : '—');
   return (
-    <div className="exp">
+    <div className="exp" id={exp.id ? `exp-${String(exp.id).replace(/\./g, '-')}` : undefined}>
       <div className="exp-top">
         <div><h4>{exp.title}</h4>{exp.question && <p className="q">{exp.question}</p>}</div>
         <span className={`badge ${badge[0]}`}>{badge[1]}</span>

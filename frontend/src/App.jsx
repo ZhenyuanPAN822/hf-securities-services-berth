@@ -100,7 +100,7 @@ export default function App() {
       </div>
       <div className="masthead">
         <div className="wrap">
-          <a className="brand" href="#/overview"><span className="mark">Berth</span><span className="tag">{t('tag')}</span></a>
+          <a className="brand" href="#/overview"><span className="mark">Berth</span><span className="by" lang="en">Zhenyuan Pan for Securities Services</span><span className="tag">{t('tag')}</span></a>
           <nav className="nav" aria-label="Primary" ref={navRef} data-fade={edge || undefined}>
             {NAV.map((id) => {
               const short = S[lang] && S[lang][`n_${id}`];

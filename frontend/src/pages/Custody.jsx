@@ -215,7 +215,7 @@ function StockLookup({ dates, t, lang }) {
 function Displacement({ t, lang }) {
   const q = useApi('custody/displacement', {});
   return (
-    <Section title={t('secDisp')} intro={t('secDispIntro')}>
+    <Section id="displacement" title={t('secDisp')} intro={t('secDispIntro')}>
       <Query q={q}>{(d, meta) => (
         <>
           <Statement>{d.statement}</Statement>
@@ -313,10 +313,10 @@ export default function Custody() {
           <ModuleTabs render={{
             results: () => (
               <>
-                <Section title={t('secShare')} intro={t('secShareIntro')} aside={<Segmented label={t('secShare')} value={mode} onChange={setMode} options={[{ value: 'constant', label: t('constant') }, { value: 'actual', label: t('actual') }]} />}>
+                <Section id="share" title={t('secShare')} intro={t('secShareIntro')} aside={<Segmented label={t('secShare')} value={mode} onChange={setMode} options={[{ value: 'constant', label: t('constant') }, { value: 'actual', label: t('actual') }]} />}>
                   <Panel title={t('pShare')} unit="%"><Chart height={340} ariaLabel={t('pShare')} option={shareOption(d, mode, lang)} /></Panel>
                 </Section>
-                <Section title={t('secDec')} intro={t('secDecIntro')}>
+                <Section id="decomposition" title={t('secDec')} intro={t('secDecIntro')}>
                   <Panel title={t('pDec')} unit="%"><Chart height={300} ariaLabel={t('pDec')} option={decOption(d.decomposition, t, lang)} /></Panel>
                 </Section>
                 <Section title={t('secDrag')} intro={t('secDragIntro')}>

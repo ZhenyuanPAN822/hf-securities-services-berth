@@ -82,7 +82,7 @@ function FeeEngine({ t, lang }) {
   };
   const setTier = (i, k) => (e) => setTiers((ts) => ts.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
   return (
-    <Section title={t('secFee')} intro={t('secFeeIntro')}>
+    <Section id="fee" title={t('secFee')} intro={t('secFeeIntro')}>
       <Controls>
         <div className="tier-form" style={{ display: 'grid', gridTemplateColumns: 'auto minmax(64px, 120px) minmax(64px, 120px) auto', gap: '6px 10px', alignItems: 'center', maxWidth: '100%' }}>
           <span className="muted" style={{ fontSize: 13 }}>{t('band')}</span><span className="muted" style={{ fontSize: 13 }}>{t('bandSize')}</span><span className="muted" style={{ fontSize: 13 }}>{t('bandRate')}</span><span />
@@ -281,7 +281,7 @@ export default function Funds() {
                   <p className="muted" style={{ fontSize: 13 }}>{(meta.notes || [])[0]}</p>
                   <EtfDetail etfs={d.etfs} t={t} lang={lang} />
                 </Section>
-                <Section title={t('secMkt')} intro={t('secMktIntro')}>
+                <Section id="market" title={t('secMkt')} intro={t('secMktIntro')}>
                   <Grid cols="c2">
                     <Panel title={t('pNav')} unit={t('usdbn')}>
                       <Chart height={300} ariaLabel={t('pNav')} option={{

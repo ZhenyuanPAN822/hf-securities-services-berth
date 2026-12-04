@@ -182,7 +182,7 @@ export default function Cash() {
                       </Panel>
                     </Grid>
                   </Section>
-                  <Section title={t('secDep')} intro={t('secDepIntro')}>
+                  <Section id="deposits" title={t('secDep')} intro={t('secDepIntro')}>
                     <Panel title={t('pDep')} unit="%">
                       <Chart height={280} ariaLabel={t('pDep')} option={{
                         legend: { top: 0 }, grid: { top: 40, left: 44, right: 12, bottom: 28 }, tooltip: axisTooltip((v) => fmt.pct(v, 1, lang)), xAxis: timeAxis(), yAxis: valueAxis('%', { scale: false }),

@@ -118,7 +118,7 @@ function T1({ t, lang }) {
   const q = useApi('settlement/t1', params);
   const run = () => { const p = { weekday: wd, season }; if (JSON.stringify(p) === JSON.stringify(params)) q.run(); else setParams(p); };
   return (
-    <Section title={t('secT1')} intro={t('secT1Intro')}>
+    <Section id="t1" title={t('secT1')} intro={t('secT1Intro')}>
       <Controls>
         <Field label={t('day')}><Segmented value={wd} onChange={setWd} label={t('day')} options={(T[lang] || T.en).days.map((d, i) => ({ value: i, label: d }))} /></Field>
         <Field label={t('season')}><Segmented value={season} onChange={setSeason} label={t('season')} options={[{ value: 'winter', label: t('winter') }, { value: 'summer', label: t('summer') }]} /></Field>
@@ -219,7 +219,7 @@ export default function Settlement() {
                       </Panel>
                     </Grid>
                   </Section>
-                  <Section title={t('secLend')} intro={t('secLendIntro')}>
+                  <Section id="lending" title={t('secLend')} intro={t('secLendIntro')}>
                     <Grid cols="c2">
                       <Panel title={t('pShorts')} unit={t('hkdbn')}>
                         <Chart height={260} ariaLabel={t('pShorts')} option={{

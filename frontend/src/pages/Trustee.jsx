@@ -61,7 +61,7 @@ function Book({ t, lang, d }) {
   const trs = d.by_trustee.map((b) => b.trustee);
   const color = (tr) => TR_COLOR[trs.indexOf(tr) % TR_COLOR.length];
   return (
-    <Section title={t('secBook')} intro={t('secBookIntro')}>
+    <Section id="book" title={t('secBook')} intro={t('secBookIntro')}>
       <Grid cols="c2">
         <Panel title={t('pBook')} unit={t('hkdbn')}>
           <Chart height={420} ariaLabel={t('pBook')} option={{
@@ -98,7 +98,7 @@ function FeeCheck({ t, lang }) {
   const q = useApi('trustee/fee_check', {});
   const basis = { daily: t('bDaily'), mixed: t('bMixed'), quarter_end: t('bQ') };
   return (
-    <Section title={t('secFee')} intro={t('secFeeIntro')}>
+    <Section id="fee-check" title={t('secFee')} intro={t('secFeeIntro')}>
       <Query q={q}>{(d) => (
         <>
           <Statement>{d.statement}</Statement>
@@ -128,7 +128,7 @@ function Limits({ t, lang }) {
     if (JSON.stringify(p) === JSON.stringify(params)) q.run(); else setParams(p);
   };
   return (
-    <Section title={t('secLim')} intro={t('secLimIntro')}>
+    <Section id="limits" title={t('secLim')} intro={t('secLimIntro')}>
       <Controls>
         <Field label={t('reading')}>
           <Segmented value={fundDef ? 'fund' : 'narrow'} onChange={(v) => setFundDef(v === 'fund')} label={t('reading')}
@@ -203,7 +203,7 @@ function NavError({ t, lang }) {
     </Field>
   );
   return (
-    <Section title={t('secNav')} intro={t('secNavIntro')}>
+    <Section id="nav-error" title={t('secNav')} intro={t('secNavIntro')}>
       <Controls>
         <Field label={t('pre')}>
           <Segmented value={preset} onChange={(v) => { setPreset(v); setOver({}); }} label={t('pre')} options={[{ value: 'etf', label: t('pEtf') }, { value: 'retail', label: t('pRetail') }]} />

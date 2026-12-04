@@ -109,7 +109,7 @@ export default function Connect() {
             <ModuleTabs render={{
               results: () => (
                 <>
-                  <Section title={t('secShare')} intro={t('secShareIntro')}>
+                  <Section id="share" title={t('secShare')} intro={t('secShareIntro')}>
                     <Panel title={t('pShare')} unit="%">
                       <Chart height={320} ariaLabel={t('pShare')} option={{
                         legend: { top: 0 }, grid: { top: 40, left: 48, right: 16, bottom: 28 }, tooltip: axisTooltip((v) => fmt.pct(v, 2, lang)), xAxis: timeAxis(), yAxis: valueAxis('%', { scale: true }),
@@ -120,7 +120,7 @@ export default function Connect() {
                       }} />
                     </Panel>
                   </Section>
-                  <Section title={t('secRep')} intro={t('secRepIntro')}>
+                  <Section id="replication" title={t('secRep')} intro={t('secRepIntro')}>
                     <Grid cols="c2">
                       <Panel title={t('pVal')} unit={t('tn')}>
                         <Chart height={280} ariaLabel={t('pVal')} option={{

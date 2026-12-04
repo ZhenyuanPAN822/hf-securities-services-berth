@@ -104,7 +104,7 @@ WARM_PATHS = [
     "overview/strip", "overview/summary", "funds/summary", "funds/fee", "trustee/summary", "trustee/fee_check", "trustee/limits",
     "trustee/nav_error", "custody/summary", "custody/displacement", "connect/summary", "cash/summary", "cash/nii",
     "settlement/summary", "settlement/t1", "sources", "models/cards", "lab/scorecard",
-]
+] + [f"findings?page={p}" for p in ("funds", "trustee", "custody", "connect", "cash", "settlement")]
 
 
 def _warm_once() -> tuple[int, int, float]:
