@@ -228,11 +228,11 @@ No keys are needed. If a page stays empty, open Data sources: it lists every dat
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f6f6f5", "primaryBorderColor": "#7b1e2c", "primaryTextColor": "#1d1f21", "lineColor": "#b08a52", "fontFamily": "Inter, sans-serif"}}}%%
 flowchart LR
-  A[HKEXnews · HKEX\nSFC · HKMA · NY Fed\nfund filings] --> B[Daily collector\nand seed history]
-  B --> C[Cache with\nfreshness registry]
-  C --> D[Rules\nfees, limits, deadlines]
-  C --> E[Holdings panels\nCCASS, Southbound, ETFs]
-  C --> F[Rates models\nHIBOR, deposit pass-through]
+  A[HKEXnews · HKEX<br/>SFC · HKMA · NY Fed<br/>fund filings] --> B[Daily collector<br/>and seed history]
+  B --> C[Cache with<br/>freshness registry]
+  C --> D[Rules<br/>fees, limits, deadlines]
+  C --> E[Holdings panels<br/>CCASS, Southbound, ETFs]
+  C --> F[Rates models<br/>HIBOR, deposit pass-through]
   D --> G[Analysis pages]
   E --> G
   F --> G
