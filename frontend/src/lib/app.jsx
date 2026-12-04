@@ -28,7 +28,8 @@ export async function api(path, params = {}, options = {}) {
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== '') qs.set(k, typeof v === 'object' ? JSON.stringify(v) : v);
   });
-  const url = `/api/${path.replace(/^\//, '')}${qs.toString() ? `?${qs}` : ''}`;
+  // relative to the page, so the API is found under whatever path the site is served from
+  const url = `${import.meta.env.BASE_URL}api/${path.replace(/^\//, '')}${qs.toString() ? `?${qs}` : ''}`;
   const res = await fetch(url, options);
   let body = null;
   try { body = await res.json(); } catch { body = null; }
