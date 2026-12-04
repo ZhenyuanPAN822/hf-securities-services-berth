@@ -1,0 +1,59 @@
+/* Design tokens. White and light grey surfaces, near-black text, square corners. One deep wine accent used
+   sparingly (current navigation, key figures, alerts); slate blue for links and actions; teal-green for gains.
+   Variable names are shared with the component styles. */
+:root {
+  --ink: #1d1f21;
+  --ink-2: #16181a;
+  --ink-soft: #404244;
+  --slate: #2e3236;
+  --muted: #6c6f72;
+  --line: #e1e2df;
+  --line-strong: #c8cac6;
+  --paper: #ffffff;
+  --paper-warm: #f6f6f5;
+  --cream: #f3f3f2;
+  --cool: #f4f5f6;
+  --teal: #2c5683;
+  --teal-2: #3a679a;
+  --teal-wash: #ebf0f6;
+  --blue: #2c5683;
+  --blue-bright: #2f63a8;
+  --sky: #cbd9e8;
+  --sky-wash: #eef3f8;
+  --bronze: #7b1e2c;
+  --bronze-2: #973646;
+  --bronze-wash: #f6ecee;
+  --navy: #26313a;
+  --green: #0c7469;
+  --green-wash: #e5f2f0;
+  --red: #a1252b;
+  --red-wash: #f9eaea;
+  --amber: #946512;
+  --amber-wash: #f8f1e3;
+
+  --serif: "Inter Variable", Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Inter Variable", Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-30: 1.875rem;
+  --fs-40: 2.5rem;
+  --fs-52: 3.1rem;
+
+  --r-sm: 0px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-pill: 2px;
+
+  --page-max: 1216px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --shadow-pop: 0 10px 28px rgba(22, 24, 26, 0.12), 0 2px 6px rgba(22, 24, 26, 0.06);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

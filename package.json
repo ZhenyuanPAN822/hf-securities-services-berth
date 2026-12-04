@@ -1,0 +1,27 @@
+{
+  "name": "berth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5191",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5191"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/noto-sans-hk": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "echarts": "^6.1.0",
+    "katex": "0.19.1",
+    "lucide-react": "1.72.0",
+    "opencc-js": "^1.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}
